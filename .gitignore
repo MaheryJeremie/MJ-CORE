@@ -1,0 +1,5 @@
+# Build artifacts and downloaded dependencies produced by .cursor/install.sh
+Framework/lib/
+Framework/classes/
+Framework/framework.jar
+*.class
