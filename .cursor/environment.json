@@ -1,0 +1,5 @@
+{
+  "name": "MJ-CORE Framework",
+  "user": "ubuntu",
+  "install": "bash .cursor/install.sh"
+}

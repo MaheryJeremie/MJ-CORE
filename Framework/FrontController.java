@@ -120,21 +120,8 @@ public class FrontController extends HttpServlet {
                 }
                 if (m.isAnnotationPresent(Auth.class)) {
                     if (req.getSession(false).getAttribute(this.authAttribute)==null) {
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-                        //res.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-                        //out.println("Error 401 - Unauthorized action");
                         res.sendError(HttpServletResponse.SC_UNAUTHORIZED," Unauthorized action");
                         return;
-                        //throw new ServletException("Unauthorized action");
-=======
-                        res.sendError(HttpServletResponse.SC_UNAUTHORIZED," Unauthorized action");
-                        return;
->>>>>>> Stashed changes
-=======
-                        res.sendError(HttpServletResponse.SC_UNAUTHORIZED," Unauthorized action");
-                        return;
->>>>>>> Stashed changes
                     }
                 }
                 if (m.isAnnotationPresent(Role.class)) {
@@ -143,14 +130,6 @@ public class FrontController extends HttpServlet {
                     if(!req.getSession(false).getAttribute(this.roleAttribute).equals(roleName)) {
                         res.sendError(HttpServletResponse.SC_UNAUTHORIZED," Unauthorized action");
                         return;
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-                        //out.println("Error 401 - Unauthorized action");
-                        //throw new ServletException("Unauthorized action");
-=======
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
                     }
                 }
 
@@ -217,37 +196,12 @@ public class FrontController extends HttpServlet {
                             for (Field field : fields) {
                                 String fieldName = field.getName();
                                 String paramValue = req.getParameter(objName + "." + fieldName);
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-                                values.put(objName + "." + fieldName, paramValue);
-                                field.setAccessible(true);
-                                /*String errorMessage=FormValidator.validateField(objName,field, paramValue);
-                                 * if (errorMessage!=null){
-                                 * errors.put(objName + "." + fieldName,errorMessage);
-                                 * }
-                                */
-
-                                field.set(paramObjectInstance, Util.convertParameterValue(paramValue, field.getType()));
-                            }
-                            /*
-                             
-                            */
-=======
-                                    if (paramValue != null) { 
+                                if (paramValue != null) {
                                     values.put(objName + "." + fieldName, paramValue);
                                     field.setAccessible(true);
                                     field.set(paramObjectInstance, Util.convertParameterValue(paramValue, field.getType()));
                                 }
                             }
->>>>>>> Stashed changes
-=======
-                                    if (paramValue != null) { 
-                                    values.put(objName + "." + fieldName, paramValue);
-                                    field.setAccessible(true);
-                                    field.set(paramObjectInstance, Util.convertParameterValue(paramValue, field.getType()));
-                                }
-                            }
->>>>>>> Stashed changes
                             Map<String, String> errors = FormValidator.validateForm(objName,paramObjectInstance);
                             if (!errors.isEmpty()) {
                                 req.setAttribute("errors", errors);
@@ -262,24 +216,9 @@ public class FrontController extends HttpServlet {
                                 HttpServletRequest wrappedRequest = new HttpServletRequestWrapper(req) {
                                     @Override
                                     public String getMethod() {
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-                                        // Forcer la méthode à "GET"
                                         return "GET";
                                     }
                                 };
-
-                                
-=======
-                                        return "GET";
-                                    }
-                                };
->>>>>>> Stashed changes
-=======
-                                        return "GET";
-                                    }
-                                };
->>>>>>> Stashed changes
                                 RequestDispatcher dispatch = req.getRequestDispatcher(errorUrl);
                                 dispatch.forward(wrappedRequest, res);
                                 return;
@@ -372,14 +311,6 @@ public class FrontController extends HttpServlet {
         }
 
         if (!urlExists) {
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-            //res.setStatus(HttpServletResponse.SC_NOT_FOUND);
-            //out.println("Error 404 - No method is associated with the URL: " + url);
-=======
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
             res.sendError(HttpServletResponse.SC_NOT_FOUND,"No method is associated with the URL: " + url);
         }
     }
